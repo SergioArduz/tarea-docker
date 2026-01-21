@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  postgres:
+    build: ../postgres
+    container_name: postgres_tarea
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: as
+      POSTGRES_DB: basedocker
+    volumes:
+      - volumentarea:/var/lib/postgresql/data
+    networks:
+      - redtarea
+
+  nginx:
+    build: ../nginx
+    container_name: nginx_tarea
+    ports:
+      - "8080:80"
+    networks:
+      - redtarea
+    depends_on:
+      - postgres
+
+volumes:
+  volumentarea:
+    external: true
+
+networks:
+  redtarea:
+    external: true

@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:14
+    container_name: postgres_directo
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: as
+      POSTGRES_DB: basedocker
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - redtarea
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_directo
+    ports:
+      - "8090:80"
+    volumes:
+      - nginx_html:/usr/share/nginx/html
+    networks:
+      - redtarea
+
+volumes:
+  postgres_data:
+  nginx_html:
+
+networks:
+  redtarea:
+    external: true
